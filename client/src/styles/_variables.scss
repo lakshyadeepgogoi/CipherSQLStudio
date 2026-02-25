@@ -1,0 +1,108 @@
+// Base colors (dark mode)
+$color-bg-primary: #0a0e1a;
+$color-bg-secondary: #111827;
+$color-bg-tertiary: #1a2236;
+$color-bg-card: #151d30;
+$color-bg-elevated: #1e2942;
+
+// Accent colors
+$color-accent-primary: #06d6a0;    
+$color-accent-secondary: #7c3aed;  
+$color-accent-tertiary: #3b82f6;   
+$color-accent-warning: #f59e0b;    
+$color-accent-danger: #ef4444;     
+$color-accent-success: #10b981;    
+
+// Text colors
+$color-text-primary: #f1f5f9;
+$color-text-secondary: #94a3b8;
+$color-text-muted: #64748b;
+$color-text-accent: $color-accent-primary;
+
+// Border colors
+$color-border: #1e293b;
+$color-border-hover: #334155;
+$color-border-focus: $color-accent-primary;
+
+// Gradient combinations
+$gradient-primary: linear-gradient(135deg, $color-accent-primary, $color-accent-tertiary);
+$gradient-secondary: linear-gradient(135deg, $color-accent-secondary, #ec4899);
+$gradient-bg-card: linear-gradient(145deg, rgba(#1e2942, 0.6), rgba(#151d30, 0.8));
+$gradient-hero: linear-gradient(180deg, rgba($color-accent-primary, 0.08) 0%, transparent 50%);
+
+// ==========================================
+// TYPOGRAPHY
+
+$font-family-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+$font-family-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+$font-size-xs: 0.75rem;     
+$font-size-sm: 0.875rem;   
+$font-size-base: 1rem;      
+$font-size-md: 1.125rem;   
+$font-size-lg: 1.25rem;     
+$font-size-xl: 1.5rem;      
+$font-size-2xl: 2rem;       
+$font-size-3xl: 2.5rem;     
+$font-size-4xl: 3rem;       
+
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+$line-height-tight: 1.2;
+$line-height-normal: 1.5;
+$line-height-relaxed: 1.75;
+
+// ==========================================
+// SPACING
+
+$spacing-xs: 0.25rem;   
+$spacing-sm: 0.5rem;    
+$spacing-md: 1rem;      
+$spacing-lg: 1.5rem;    
+$spacing-xl: 2rem;      
+$spacing-2xl: 3rem;     
+$spacing-3xl: 4rem;     
+
+// ==========================================
+// BORDERS & RADII
+
+$border-radius-sm: 6px;
+$border-radius-md: 10px;
+$border-radius-lg: 16px;
+$border-radius-xl: 24px;
+$border-radius-full: 9999px;
+
+// ==========================================
+// SHADOWS
+
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+$shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+$shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+$shadow-glow-primary: 0 0 20px rgba($color-accent-primary, 0.3);
+$shadow-glow-secondary: 0 0 20px rgba($color-accent-secondary, 0.3);
+
+// ==========================================
+// TRANSITIONS
+
+$transition-fast: 150ms ease;
+$transition-base: 250ms ease;
+$transition-slow: 400ms ease;
+
+// ==========================================
+// BREAKPOINTS 
+
+$breakpoint-sm: 320px;
+$breakpoint-md: 641px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1281px;
+
+// ==========================================
+// Z-INDEX
+
+$z-index-dropdown: 100;
+$z-index-modal: 200;
+$z-index-toast: 300;
+$z-index-tooltip: 400;

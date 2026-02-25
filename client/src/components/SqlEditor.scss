@@ -1,0 +1,111 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.sql-editor {
+    @include flex-column;
+    height: 100%;
+    min-height: 200px;
+
+    &__header {
+        @include flex-between;
+        padding: $spacing-sm $spacing-md;
+        background: $color-bg-tertiary;
+        border-bottom: 1px solid $color-border;
+        border-radius: $border-radius-md $border-radius-md 0 0;
+        flex-wrap: wrap;
+        gap: $spacing-sm;
+    }
+
+    &__title {
+        @include flex-center;
+        gap: $spacing-sm;
+        @include body-text($font-size-sm);
+        color: $color-text-primary;
+        font-weight: $font-weight-medium;
+
+        svg {
+            width: 16px;
+            height: 16px;
+            color: $color-accent-primary;
+        }
+    }
+
+    &__actions {
+        @include flex-center;
+        gap: $spacing-sm;
+    }
+
+    &__run-btn {
+        @include button-primary;
+        padding: 6px $spacing-md;
+        font-size: $font-size-xs;
+        min-height: 32px;
+
+        @include tablet {
+            padding: $spacing-xs $spacing-lg;
+            font-size: $font-size-sm;
+            min-height: 36px;
+        }
+
+        &--loading {
+            pointer-events: none;
+
+            .sql-editor__run-spinner {
+                animation: spin 0.8s linear infinite;
+            }
+        }
+    }
+
+    &__run-spinner {
+        width: 14px;
+        height: 14px;
+    }
+
+    &__clear-btn {
+        @include button-secondary;
+        padding: 6px $spacing-sm;
+        font-size: $font-size-xs;
+        min-height: 32px;
+
+        @include tablet {
+            padding: $spacing-xs $spacing-md;
+            font-size: $font-size-sm;
+            min-height: 36px;
+        }
+    }
+
+    &__editor-container {
+        flex: 1;
+        min-height: 180px;
+        border: 1px solid $color-border;
+        border-top: none;
+        border-radius: 0 0 $border-radius-md $border-radius-md;
+        overflow: hidden;
+
+        @include tablet {
+            min-height: 250px;
+        }
+
+        @include desktop {
+            min-height: 300px;
+        }
+    }
+
+    &__shortcut-hint {
+        @include body-text($font-size-xs);
+        color: $color-text-muted;
+        padding: $spacing-xs $spacing-md;
+        background: rgba($color-bg-secondary, 0.5);
+        text-align: right;
+
+        kbd {
+            background: $color-bg-elevated;
+            border: 1px solid $color-border;
+            border-radius: 3px;
+            padding: 1px 4px;
+            font-family: $font-family-mono;
+            font-size: $font-size-xs;
+            color: $color-text-secondary;
+        }
+    }
+}

@@ -1,0 +1,218 @@
+
+@use 'variables' as *;
+// Mobile: 320px+ (default)
+// Tablet: 641px+
+@mixin tablet {
+    @media (min-width: $breakpoint-md) {
+        @content;
+    }
+}
+
+// Desktop: 1024px+
+@mixin desktop {
+    @media (min-width: $breakpoint-lg) {
+        @content;
+    }
+}
+
+// Large desktop: 1281px+
+@mixin wide {
+    @media (min-width: $breakpoint-xl) {
+        @content;
+    }
+}
+
+// ==========================================
+// LAYOUT MIXINS
+
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@mixin flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+// ==========================================
+// TYPOGRAPHY MIXINS
+
+
+@mixin heading($size: $font-size-xl) {
+    font-family: $font-family-primary;
+    font-size: $size;
+    font-weight: $font-weight-bold;
+    line-height: $line-height-tight;
+    color: $color-text-primary;
+}
+
+@mixin body-text($size: $font-size-base) {
+    font-family: $font-family-primary;
+    font-size: $size;
+    font-weight: $font-weight-regular;
+    line-height: $line-height-normal;
+    color: $color-text-secondary;
+}
+
+@mixin mono-text($size: $font-size-sm) {
+    font-family: $font-family-mono;
+    font-size: $size;
+    line-height: $line-height-normal;
+}
+
+// ==========================================
+// COMPONENT MIXINS
+
+
+@mixin glass-card {
+    background: $gradient-bg-card;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-lg;
+    backdrop-filter: blur(12px);
+    box-shadow: $shadow-md;
+    transition: border-color $transition-base, box-shadow $transition-base;
+
+    &:hover {
+        border-color: $color-border-hover;
+        box-shadow: $shadow-lg;
+    }
+}
+
+@mixin button-base {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-lg;
+    border: none;
+    border-radius: $border-radius-md;
+    font-family: $font-family-primary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    cursor: pointer;
+    transition: all $transition-base;
+    text-decoration: none;
+    user-select: none;
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+@mixin button-primary {
+    @include button-base;
+    background: $gradient-primary;
+    color: $color-bg-primary;
+    box-shadow: $shadow-glow-primary;
+
+    &:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow: 0 0 30px rgba($color-accent-primary, 0.4);
+    }
+
+    &:active:not(:disabled) {
+        transform: translateY(0);
+    }
+}
+
+@mixin button-secondary {
+    @include button-base;
+    background: $color-bg-elevated;
+    color: $color-text-primary;
+    border: 1px solid $color-border;
+
+    &:hover:not(:disabled) {
+        border-color: $color-accent-primary;
+        background: rgba($color-accent-primary, 0.1);
+    }
+}
+
+@mixin input-base {
+    width: 100%;
+    padding: $spacing-sm $spacing-md;
+    background: $color-bg-secondary;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-md;
+    color: $color-text-primary;
+    font-family: $font-family-primary;
+    font-size: $font-size-sm;
+    transition: border-color $transition-fast;
+
+    &:focus {
+        outline: none;
+        border-color: $color-border-focus;
+        box-shadow: 0 0 0 3px rgba($color-accent-primary, 0.1);
+    }
+
+    &::placeholder {
+        color: $color-text-muted;
+    }
+}
+
+// ==========================================
+// ANIMATION MIXINS
+
+
+@mixin fade-in($duration: 0.3s, $delay: 0s) {
+    animation: fadeIn $duration ease $delay forwards;
+    opacity: 0;
+}
+
+@mixin slide-up($distance: 20px, $duration: 0.4s, $delay: 0s) {
+    animation: slideUp $duration ease $delay forwards;
+    opacity: 0;
+    transform: translateY($distance);
+}
+
+// ==========================================
+// UTILITY MIXINS
+
+
+@mixin scrollbar-custom {
+    &::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: $color-border-hover;
+        border-radius: $border-radius-full;
+
+        &:hover {
+            background: $color-text-muted;
+        }
+    }
+}
+
+@mixin text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@mixin badge($bg, $color: $color-bg-primary) {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px $spacing-sm;
+    border-radius: $border-radius-full;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    background: $bg;
+    color: $color;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}

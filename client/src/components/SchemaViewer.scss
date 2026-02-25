@@ -1,0 +1,188 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.schema-viewer {
+    border: 1px solid $color-border;
+    border-radius: $border-radius-md;
+    overflow: hidden;
+    background: $color-bg-secondary;
+
+    &__header {
+        @include flex-between;
+        padding: $spacing-sm $spacing-md;
+        background: $color-bg-tertiary;
+        border-bottom: 1px solid $color-border;
+    }
+
+    &__title {
+        @include flex-center;
+        gap: $spacing-sm;
+        @include body-text($font-size-sm);
+        color: $color-text-primary;
+        font-weight: $font-weight-medium;
+
+        svg {
+            width: 16px;
+            height: 16px;
+            color: $color-accent-secondary;
+        }
+    }
+
+    &__body {
+        padding: $spacing-md;
+        max-height: 350px;
+        overflow-y: auto;
+        @include scrollbar-custom;
+
+        @include desktop {
+            max-height: 500px;
+        }
+    }
+
+    // Individual table
+    &__table {
+        margin-bottom: $spacing-lg;
+        animation: slideUp 0.3s ease forwards;
+        opacity: 0;
+
+        @for $i from 1 through 5 {
+            &:nth-child(#{$i}) {
+                animation-delay: #{$i * 0.1}s;
+            }
+        }
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    &__table-name {
+        @include flex-center;
+        gap: $spacing-sm;
+        @include mono-text($font-size-sm);
+        color: $color-accent-primary;
+        font-weight: $font-weight-semibold;
+        padding: $spacing-sm $spacing-md;
+        background: rgba($color-accent-primary, 0.06);
+        border: 1px solid rgba($color-accent-primary, 0.15);
+        border-radius: $border-radius-sm $border-radius-sm 0 0;
+
+        svg {
+            width: 14px;
+            height: 14px;
+        }
+    }
+
+    // Schema columns
+    &__columns {
+        border: 1px solid $color-border;
+        border-top: none;
+        border-radius: 0 0 $border-radius-sm $border-radius-sm;
+        overflow: hidden;
+    }
+
+    &__column {
+        @include flex-between;
+        padding: $spacing-xs $spacing-md;
+        border-bottom: 1px solid $color-border;
+        font-size: $font-size-xs;
+        transition: background-color $transition-fast;
+
+        @include tablet {
+            font-size: $font-size-sm;
+        }
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        &:hover {
+            background: rgba($color-accent-primary, 0.03);
+        }
+    }
+
+    &__col-name {
+        @include mono-text($font-size-xs);
+        color: $color-text-primary;
+        font-weight: $font-weight-medium;
+
+        @include tablet {
+            font-size: $font-size-sm;
+        }
+    }
+
+    &__col-info {
+        @include flex-center;
+        gap: $spacing-sm;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    &__col-type {
+        @include mono-text($font-size-xs);
+        color: $color-accent-tertiary;
+    }
+
+    &__col-constraint {
+        font-size: $font-size-xs;
+        color: $color-accent-warning;
+        background: rgba($color-accent-warning, 0.1);
+        padding: 1px 6px;
+        border-radius: $border-radius-sm;
+    }
+
+    // Sample data
+    &__sample-toggle {
+        @include button-secondary;
+        padding: 4px $spacing-sm;
+        font-size: $font-size-xs;
+        margin-top: $spacing-sm;
+        width: 100%;
+        justify-content: center;
+        gap: $spacing-xs;
+
+        svg {
+            width: 12px;
+            height: 12px;
+            transition: transform $transition-fast;
+        }
+
+        &--open svg {
+            transform: rotate(180deg);
+        }
+    }
+
+    &__sample-data {
+        margin-top: $spacing-sm;
+        overflow-x: auto;
+        @include scrollbar-custom;
+        animation: slideDown 0.3s ease;
+    }
+
+    &__data-table {
+        width: 100%;
+        border-collapse: collapse;
+        @include mono-text($font-size-xs);
+
+        th {
+            background: $color-bg-tertiary;
+            color: $color-accent-secondary;
+            font-weight: $font-weight-semibold;
+            padding: $spacing-xs $spacing-sm;
+            text-align: left;
+            white-space: nowrap;
+            border-bottom: 1px solid $color-border;
+        }
+
+        td {
+            padding: $spacing-xs $spacing-sm;
+            border-bottom: 1px solid $color-border;
+            color: $color-text-secondary;
+            white-space: nowrap;
+        }
+
+        tr:hover td {
+            background: rgba($color-accent-secondary, 0.04);
+        }
+    }
+}

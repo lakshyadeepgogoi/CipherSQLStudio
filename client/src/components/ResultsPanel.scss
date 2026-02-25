@@ -1,0 +1,178 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.results-panel {
+    @include flex-column;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-md;
+    overflow: hidden;
+    background: $color-bg-secondary;
+    min-height: 150px;
+
+    &__header {
+        @include flex-between;
+        padding: $spacing-sm $spacing-md;
+        background: $color-bg-tertiary;
+        border-bottom: 1px solid $color-border;
+        flex-wrap: wrap;
+        gap: $spacing-xs;
+    }
+
+    &__title {
+        @include flex-center;
+        gap: $spacing-sm;
+        @include body-text($font-size-sm);
+        color: $color-text-primary;
+        font-weight: $font-weight-medium;
+
+        svg {
+            width: 16px;
+            height: 16px;
+            color: $color-accent-primary;
+        }
+    }
+
+    &__meta {
+        @include body-text($font-size-xs);
+        color: $color-text-muted;
+        @include flex-center;
+        gap: $spacing-sm;
+    }
+
+    &__stat {
+        @include flex-center;
+        gap: 4px;
+
+        &--success {
+            color: $color-accent-success;
+        }
+
+        &--time {
+            color: $color-accent-tertiary;
+        }
+    }
+
+    &__body {
+        flex: 1;
+        overflow: auto;
+        @include scrollbar-custom;
+        max-height: 300px;
+
+        @include desktop {
+            max-height: 400px;
+        }
+    }
+
+    &__empty {
+        @include flex-center;
+        @include flex-column;
+        gap: $spacing-md;
+        padding: $spacing-2xl;
+        color: $color-text-muted;
+        text-align: center;
+        animation: fadeIn 0.4s ease;
+
+        svg {
+            width: 48px;
+            height: 48px;
+            opacity: 0.3;
+        }
+
+        p {
+            font-size: $font-size-sm;
+        }
+    }
+
+    &__error {
+        padding: $spacing-md;
+        animation: slideDown 0.3s ease;
+
+        &-header {
+            @include flex-center;
+            gap: $spacing-sm;
+            color: $color-accent-danger;
+            font-weight: $font-weight-semibold;
+            font-size: $font-size-sm;
+            margin-bottom: $spacing-sm;
+
+            svg {
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+        &-message {
+            @include mono-text($font-size-sm);
+            color: $color-text-secondary;
+            background: rgba($color-accent-danger, 0.08);
+            border: 1px solid rgba($color-accent-danger, 0.2);
+            border-radius: $border-radius-sm;
+            padding: $spacing-md;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+    }
+
+    // Table styling
+    &__table-wrapper {
+        overflow-x: auto;
+        @include scrollbar-custom;
+    }
+
+    &__table {
+        width: 100%;
+        border-collapse: collapse;
+        @include mono-text($font-size-xs);
+        animation: fadeIn 0.3s ease;
+
+        @include tablet {
+            font-size: $font-size-sm;
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            background: $color-bg-tertiary;
+            color: $color-accent-primary;
+            font-weight: $font-weight-semibold;
+            padding: $spacing-sm $spacing-md;
+            text-align: left;
+            border-bottom: 2px solid $color-accent-primary;
+            white-space: nowrap;
+            z-index: 1;
+        }
+
+        td {
+            padding: $spacing-sm $spacing-md;
+            border-bottom: 1px solid $color-border;
+            color: $color-text-secondary;
+            white-space: nowrap;
+            max-width: 250px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        tr {
+            transition: background-color $transition-fast;
+
+            &:hover {
+                background: rgba($color-accent-primary, 0.04);
+            }
+
+            &:nth-child(even) {
+                background: rgba($color-bg-tertiary, 0.3);
+
+                &:hover {
+                    background: rgba($color-accent-primary, 0.06);
+                }
+            }
+        }
+
+        // Null value styling
+        .results-panel__null {
+            color: $color-text-muted;
+            font-style: italic;
+            opacity: 0.6;
+        }
+    }
+}
