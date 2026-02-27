@@ -35,58 +35,7 @@ A browser-based SQL learning platform where students can practice SQL queries ag
 | Persistence DB | MongoDB (Atlas) |
 | LLM | Google Gemini API |
 
----
 
-## 📁 Folder Structure
-
-```
-CipherSQLStudio/
-├── client/                    # React frontend
-│   ├── src/
-│   │   ├── components/        # Reusable UI components
-│   │   │   ├── Navbar.jsx/scss
-│   │   │   ├── AssignmentCard.jsx/scss
-│   │   │   ├── SqlEditor.jsx/scss
-│   │   │   ├── ResultsPanel.jsx/scss
-│   │   │   ├── SchemaViewer.jsx/scss
-│   │   │   └── HintPanel.jsx/scss
-│   │   ├── pages/             # Route pages
-│   │   │   ├── HomePage.jsx/scss
-│   │   │   └── AttemptPage.jsx/scss
-│   │   ├── services/          # API service layer
-│   │   │   └── api.js
-│   │   ├── styles/            # SCSS design system
-│   │   │   ├── _variables.scss
-│   │   │   ├── _mixins.scss
-│   │   │   ├── _globals.scss
-│   │   │   └── main.scss
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   └── .env.example
-├── server/                    # Express backend
-│   ├── config/
-│   │   └── db.js              # MongoDB + PostgreSQL connections
-│   ├── controllers/
-│   │   ├── assignmentController.js
-│   │   ├── queryController.js
-│   │   └── hintController.js
-│   ├── middleware/
-│   │   └── rateLimiter.js
-│   ├── models/
-│   │   ├── Assignment.js
-│   │   └── Attempt.js
-│   ├── routes/
-│   │   ├── assignmentRoutes.js
-│   │   ├── queryRoutes.js
-│   │   └── hintRoutes.js
-│   ├── seed/
-│   │   └── seed.js            # Assignment seed data
-│   ├── server.js
-│   └── .env.example
-└── README.md
-```
-
----
 
 ##  Getting Started
 
@@ -160,33 +109,7 @@ The frontend runs at `http://localhost:5173` and the backend at `http://localhos
 
 ---
 
-## 📐 Data-Flow Diagram
 
-### User Executes a Query
-```
-┌──────────┐     ┌───────────┐     ┌─────────────┐     ┌────────────┐
-│  User    │     │  React    │     │  Express    │     │ PostgreSQL │
-│  clicks  │────▶│  Frontend │────▶│  Backend    │────▶│  Sandbox   │
-│  "Run"   │     │           │     │             │     │            │
-└──────────┘     └───────────┘     └─────────────┘     └────────────┘
-                       │                  │                   │
-                       │          1. POST /api/query/execute  │
-                       │          2. Validate query            │
-                       │          3. Check for disallowed      │
-                       │             operations                │
-                       │          4. Set read-only tx           │
-                       │          5. Execute query ────────────▶│
-                       │          6. Receive results ◀──────────│
-                       │          7. Log attempt ──▶ MongoDB    │
-                       │          8. Return JSON               │
-                  ◀────│◀─────────────────│                    │
-                  9. Parse response       │                    │
-                  10. Update Results      │                    │
-                      Panel state         │                    │
-                  11. Render table        │                    │
-```
-
----
 
 ## 🎨 SCSS Architecture
 
